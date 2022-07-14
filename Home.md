@@ -461,13 +461,13 @@ override fun onBackPressedSupport(): Boolean {
 
 ### 2.1.4 ViewModel 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/fragment/ViewModelFragment.kt)
 
-#### 普通 ViewModel
+#### 1、普通 ViewModel
 
 ```kotlin
 private val viewModel by viewModels<ExampleViewModel>()
 ```
 
-#### 全局 SharedViewModel
+#### 2、全局 SharedViewModel
 
 ```kotlin
 val sharedViewModel by appViewModel<SharedViewModel>()
@@ -492,7 +492,7 @@ onPause
 
 提供相关 API：start、startWithPopTo、pop、popTo
 
-#### 2.2.2.1 启动 Fragment
+#### 1、启动 Fragment
 
 ```kotlin
 /**
@@ -561,7 +561,7 @@ fun NavHostKt.startWithPopTo(
 
 // 在 ComponentActivity 和 Fragment 中使用：navigator.startWithPopTo()
 
-#### 2.2.2.2 出栈
+#### 2、出栈
 
 ```kotlin
 /**
