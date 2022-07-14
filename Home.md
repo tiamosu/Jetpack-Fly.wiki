@@ -540,7 +540,7 @@ fun NavHostKt.startWithPopTo(
 }
 ```
 
-// 在 ComponentActivity 和 Fragment 中使用：：navigator.startWithPopTo()
+// 在 ComponentActivity 和 Fragment 中使用：navigator.startWithPopTo()
 
 #### 2.2.2.2 出栈
 
@@ -553,7 +553,7 @@ fun NavHostKt.pop() {
 }
 ```
 
-// 在 ComponentActivity 和 Fragment 中使用：：navigator.pop()
+// 在 ComponentActivity 和 Fragment 中使用：navigator.pop()
 
 ```kotlin
 /**
@@ -570,7 +570,7 @@ fun NavHostKt.popTo(
 }
 ```
 
-// 在 ComponentActivity 和 Fragment 中使用：：navigator.popTo()
+// 在 ComponentActivity 和 Fragment 中使用：navigator.popTo()
 
 ### 2.2.3 [NavAnimKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavAnimKt.kt)
 
