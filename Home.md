@@ -653,4 +653,4 @@ private val binding = contentView.toDataBinding<LayoutCustomViewBinding>()
 * [Jetpack-MVVM-Best-Practice](https://github.com/KunMinX/Jetpack-MVVM-Best-Practice)
 * [ViewBindingPropertyDelegate](https://github.com/androidbroadcast/ViewBindingPropertyDelegate)
 
-* 感谢本框架所使用到的所有三方库的 Author，感谢各位对本库的喜欢~~~
+感谢本框架所使用到的所有三方库的 Author，感谢各位对本库的喜欢~~~
