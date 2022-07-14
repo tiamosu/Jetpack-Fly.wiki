@@ -470,12 +470,8 @@ private val viewModel by viewModels<ExampleViewModel>()
 #### 2、全局 SharedViewModel
 
 ```kotlin
-val sharedViewModel by appViewModel<SharedViewModel>()
-```
-
-```kotlin
 // 前提：必须继承 FlySupportApplication 并在清单进行注册；或者自行在 Application 中实现 IAppViewModel 接口
-
+val sharedViewModel by appViewModel<SharedViewModel>()
 ```
 
 ## 2.2 jfly-navigation 模块
