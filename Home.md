@@ -465,11 +465,11 @@ override fun onBackPressedSupport(): Boolean {
 修改版，支持 Navigation 中以 Add Hide 切换 Fragment，且通过 setMaxLifecycle 设置，实现 Fragment 的真实可见性 onResume 及
 onPause
 
-### 2.2.1 [NavHostKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavHostKt.kt)
+### 2.2.1 [NavHostKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavHostKt.kt) 扩展
 
 提供相关扩展：navigate、navigateUp、popBackStack
 
-### 2.2.2 [NavigationKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavigationKt.kt)
+### 2.2.2 [NavigationKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavigationKt.kt) 扩展
 
 提供相关 API：start、startWithPopTo、pop、popTo
 
@@ -572,7 +572,7 @@ fun NavHostKt.popTo(
 
 // 在 ComponentActivity 和 Fragment 中使用：navigator.popTo()
 
-### 2.2.3 [NavAnimKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavAnimKt.kt)
+### 2.2.3 [NavAnimKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavAnimKt.kt) 扩展
 
 提供 Fragment 切换动画
 
