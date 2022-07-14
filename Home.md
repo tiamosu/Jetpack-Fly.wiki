@@ -471,7 +471,7 @@ onPause
 
 ### 2.2.2 [NavigationKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavigationKt.kt)
 
-提供相关路由 API：start、startWithPopTo、pop、popTo
+提供相关 API：start、startWithPopTo、pop、popTo
 
 #### 2.2.2.1 启动 Fragment
 
