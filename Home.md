@@ -1,6 +1,6 @@
-## 1 开始准备
+# 1 开始准备
 
-### 1.1 Maven 仓库
+## 1.1 Maven 仓库
 
 ```groovy
 allprojects {
@@ -16,15 +16,15 @@ allprojects {
 }
 ```
 
-### 1.2 Maven 依赖
+## 1.2 Maven 依赖
 
-#### 1.2.1 jfly-core（必选）
+### 1.2.1 jfly-core（必选）
 
 ```groovy
 implementation 'com.gitee.tiamosu:jfly-core:1.0.5'
 ```
 
-#### 1.2.2 jfly-navigation（可选）
+### 1.2.2 jfly-navigation（可选）
 
 ```groovy
 implementation 'com.gitee.tiamosu:jfly-navigation:1.0.5'
@@ -38,7 +38,7 @@ implementation("androidx.navigation:navigation-fragment-ktx:2.5.0") {
 }
 ```
 
-#### 1.2.3 jfly-viewbinding（可选）
+### 1.2.3 jfly-viewbinding（可选）
 
 ```groovy
 implementation 'com.gitee.tiamosu:jfly-viewbinding:1.0.5'
@@ -51,11 +51,11 @@ android {
 }
 ```
 
-## 2 如何使用
+# 2 如何使用
 
-### 2.1 jfly-core 模块
+## 2.1 jfly-core 模块
 
-#### 2.1.1 基础类使用
+### 2.1.1 基础类使用
 
 [FlySupportActivity](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportActivity.kt)
 
@@ -224,7 +224,7 @@ interface IFlySupportFragment : ScenesAction,
 }
 ```
 
-#### 2.1.2 公有Action
+### 2.1.2 公有Action
 
 [ScenesAction](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/action/ScenesAction.kt)
 
@@ -448,7 +448,7 @@ interface HandlerAction {
 }
 ```
 
-#### 2.1.3 Activity、Fragment 对于 Back键 的监听
+### 2.1.3 Activity、Fragment 对于 Back键 的监听
 
 [IFlyBackCallback](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/delegate/IFlyBackCallback.kt)
 
@@ -459,21 +459,21 @@ override fun onBackPressedSupport(): Boolean {
 }
 ```
 
-### 2.2 jfly-navigation 模块
+## 2.2 jfly-navigation 模块
 
 此模块提供了 [NavHostFragment](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/androidx/navigation/fragment/NavHostFragment.kt)
 修改版，支持 Navigation 中以 Add Hide 切换 Fragment，且通过 setMaxLifecycle 设置，实现 Fragment 的真实可见性 onResume 及
 onPause
 
-#### 2.2.1 [NavHostKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavHostKt.kt)
+### 2.2.1 [NavHostKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavHostKt.kt)
 
 提供相关扩展：navigate、navigateUp、popBackStack
 
-#### 2.2.2 [NavigationKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavigationKt.kt)
+### 2.2.2 [NavigationKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavigationKt.kt)
 
 提供相关路由 API：start、startWithPopTo、pop、popTo
 
-##### 2.2.2.1 启动 Fragment
+#### 2.2.2.1 启动 Fragment
 
 ```kotlin
 /**
@@ -542,7 +542,7 @@ fun NavHostKt.startWithPopTo(
 
 // 在 ComponentActivity 和 Fragment 中使用：：navigator.startWithPopTo()
 
-##### 2.2.2.2 出栈
+#### 2.2.2.2 出栈
 
 ```kotlin
 /**
@@ -572,16 +572,16 @@ fun NavHostKt.popTo(
 
 // 在 ComponentActivity 和 Fragment 中使用：：navigator.popTo()
 
-#### 2.2.3 [NavAnimKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavAnimKt.kt)
+### 2.2.3 [NavAnimKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/com/tiamosu/fly/navigation/NavAnimKt.kt)
 
 提供 Fragment 切换动画
 
-### 2.3 jfly-viewbinding 模块
+## 2.3 jfly-viewbinding 模块
 
 此模块提供了 [ViewBindingKt](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-viewbinding/src/main/java/com/tiamosu/fly/viewbinding/ViewBindingKt.kt)，获取
 ViewBinding 和 DataBinding 实例的简单 API
 
-#### 2.3.1 在 ComponentActivity 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/activity/MainActivity.kt)
+### 2.3.1 在 ComponentActivity 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/activity/MainActivity.kt)
 
 ```kotlin
 // 获取 ViewBinding
@@ -591,7 +591,7 @@ private val binding by viewBinding<ActivityMainBinding>()
 private val binding by dataBinding<ActivityMainBinding>()
 ```
 
-#### 2.3.2 在 Fragment 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/fragment/MainFragment.kt)
+### 2.3.2 在 Fragment 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/fragment/MainFragment.kt)
 
 ```kotlin
 // 获取 ViewBinding
@@ -601,7 +601,7 @@ private val binding by viewBinding<FragmentMainBinding>()
 private val binding by dataBinding<FragmentMainBinding>()
 ```
 
-#### 2.3.3 在 ViewGroup 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/view/CustomViewLayout.kt)
+### 2.3.3 在 ViewGroup 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/view/CustomViewLayout.kt)
 
 ```kotlin
 // 获取 ViewBinding
@@ -611,7 +611,7 @@ private val binding by viewBinding<LayoutCustomViewBinding>()
 private val binding by dataBinding<LayoutCustomViewBinding>()
 ```
 
-#### 2.3.4 在 RecyclerView.ViewHolder 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/adapter/HomeAdapter.kt)
+### 2.3.4 在 RecyclerView.ViewHolder 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/adapter/HomeAdapter.kt)
 
 ```kotlin
 // 获取 ViewBinding
@@ -621,7 +621,7 @@ private val binding by viewBinding<ItemHomeBinding>()
 private val binding by dataBinding<ItemHomeBinding>()
 ```
 
-#### 2.3.5 View 转 ViewBinding、DataBinding [详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/view/CustomViewLayout.kt)
+### 2.3.5 View 转 ViewBinding、DataBinding [详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/view/CustomViewLayout.kt)
 
 ```kotlin
 // 获取 ViewBinding
@@ -631,7 +631,7 @@ private val binding = contentView.toViewBinding<LayoutCustomViewBinding>()
 private val binding = contentView.toDataBinding<LayoutCustomViewBinding>()
 ```
 
-## *特别感谢*
+# *特别感谢*
 
 * [AndroidUtilCode](https://github.com/Blankj/AndroidUtilCode)
 * [AndroidProject](https://github.com/getActivity/AndroidProject)
