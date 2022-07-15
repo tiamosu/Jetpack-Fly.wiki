@@ -224,7 +224,7 @@ interface IFlySupportFragment : ScenesAction,
 }
 ```
 
-#### 3、FlySupportDialogFragment 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportDialogFragment.kt)
+#### 3、[FlySupportDialogFragment](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportDialogFragment.kt)
 
 ```kotlin
 abstract class FlySupportDialogFragment : DialogFragment(), IFlySupportDialogFragment {
