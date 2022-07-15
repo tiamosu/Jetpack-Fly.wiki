@@ -21,16 +21,16 @@ allprojects {
 ### 1.2.1 jfly-core（必选）
 
 ```groovy
-implementation 'com.gitee.tiamosu:jfly-core:1.0.5'
+implementation 'com.gitee.tiamosu:jfly-core:+'
 ```
 
 ### 1.2.2 jfly-navigation（可选）
 
 ```groovy
-implementation 'com.gitee.tiamosu:jfly-navigation:1.0.5'
+implementation 'com.gitee.tiamosu:jfly-navigation:+'
 ```
 
-如使用 kotlin 拓展，在上述基础上，添加如下依赖即可：
+如本地或第三方依赖包含 navigation-fragment，需排除，防止与本地 [NavHostFragment](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-navigation/src/main/java/androidx/navigation/fragment/NavHostFragment.kt) 修改版冲突，示例如下：
 
 ```groovy
 implementation("androidx.navigation:navigation-fragment-ktx:2.5.0") {
@@ -41,7 +41,7 @@ implementation("androidx.navigation:navigation-fragment-ktx:2.5.0") {
 ### 1.2.3 jfly-viewbinding（可选）
 
 ```groovy
-implementation 'com.gitee.tiamosu:jfly-viewbinding:1.0.5'
+implementation 'com.gitee.tiamosu:jfly-viewbinding:+'
 
 android {
     buildFeatures {
@@ -461,13 +461,13 @@ override fun onBackPressedSupport(): Boolean {
 
 ### 2.1.4 ViewModel 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/fragment/ViewModelFragment.kt)
 
-#### 1、普通 ViewModel
+#### 1、ViewModel 局部通信
 
 ```kotlin
 private val viewModel by viewModels<ExampleViewModel>()
 ```
 
-#### 2、全局 SharedViewModel
+#### 2、SharedViewModel 全局通信
 
 ```kotlin
 // 前提：必须继承 FlySupportApplication 并在清单进行注册；或者自行在 Application 中实现 IAppViewModel 接口
