@@ -448,7 +448,7 @@ interface HandlerAction {
 }
 ```
 
-### 2.1.3 Activity、Fragment 对于 Back键 的监听
+### 2.1.3 ComponentActivity、Fragment 对于 Back键 的监听
 
 [IFlyBackCallback](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/delegate/IFlyBackCallback.kt)
 
