@@ -224,6 +224,83 @@ interface IFlySupportFragment : ScenesAction,
 }
 ```
 
+#### 3、FlySupportDialogFragment 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportDialogFragment.kt)
+
+```kotlin
+abstract class FlySupportDialogFragment : DialogFragment(), IFlySupportDialogFragment {
+    private val logTag by lazy { this::class.java.simpleName }
+
+    private var fragmentActivity: FragmentActivity? = null
+
+    /**
+     * 初始化调用
+     */
+    fun init(context: Context): FlySupportDialogFragment {
+        val activity = ActivityUtils.getActivityByContext(context)
+        if (activity !is FragmentActivity) {
+            Log.e(logTag, "${context::class.java} must be FragmentActivity")
+        } else {
+            fragmentActivity = activity
+        }
+        return this
+    }
+
+    /**
+     * 展示弹框
+     */
+    fun show(tag: String? = javaClass.simpleName) {
+        ViewUtils.runOnUiThread {
+            if (!ActivityUtils.isActivityAlive(fragmentActivity)) return@runOnUiThread
+            kotlin.runCatching {
+                fragmentActivity?.supportFragmentManager?.apply {
+                    findFragmentByTag(tag)?.also {
+                        beginTransaction().remove(it)
+                    }
+                    show(this, tag)
+                }
+            }
+        }
+    }
+
+    /**
+     * 关闭弹框
+     */
+    override fun dismiss() {
+        ViewUtils.runOnUiThread {
+            if (!ActivityUtils.isActivityAlive(fragmentActivity)) return@runOnUiThread
+            kotlin.runCatching {
+                dismissAllowingStateLoss()
+            }
+        }
+    }
+
+    override fun getTheme(): Int {
+        return if (bindTheme() != View.NO_ID) bindTheme() else super.getTheme()
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return when {
+            bindLayout() > 0 -> inflater.inflate(bindLayout(), container, false)
+            else -> null
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        initView(this, view)
+    }
+
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        return super.onCreateDialog(savedInstanceState).apply {
+            dialog?.window?.let { setWindowStyle(it) }
+        }
+    }
+}
+```
+
 ### 2.1.2 公有Action
 
 [ScenesAction](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/action/ScenesAction.kt)
@@ -473,8 +550,6 @@ private val viewModel by viewModels<ExampleViewModel>()
 // 前提：必须继承 FlySupportApplication 并在清单进行注册；或者自行在 Application 中实现 IAppViewModel 接口
 val sharedViewModel by appViewModel<SharedViewModel>()
 ```
-
-### 2.1.5 FlySupportDialogFragment 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportDialogFragment.kt)
 
 ## 2.2 jfly-navigation 模块
 
