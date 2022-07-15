@@ -713,7 +713,17 @@ private val binding by viewBinding<ItemHomeBinding>()
 private val binding by dataBinding<ItemHomeBinding>()
 ```
 
-### 2.3.5 View 转 ViewBinding、DataBinding [详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/view/CustomViewLayout.kt)
+### 2.3.5 在 DialogFragment 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/dialog/MyDialogFragment.kt)
+
+```kotlin
+// 获取 ViewBinding
+private val binding by viewBinding<DialogMyBinding>()
+
+// 获取 DataBinding
+private val binding by dataBinding<DialogMyBinding>()
+```
+
+### 2.3.6 View 转 ViewBinding、DataBinding [详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/view/CustomViewLayout.kt)
 
 ```kotlin
 // 获取 ViewBinding
