@@ -57,7 +57,7 @@ android {
 
 ### 2.1.1 基础类使用
 
-[FlySupportActivity](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportActivity.kt)
+#### 1、[FlySupportActivity](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportActivity.kt)
 
 ```kotlin
 abstract class FlySupportActivity : AppCompatActivity(), IFlySupportActivity {
@@ -140,7 +140,7 @@ interface IFlySupportActivity : ScenesAction,
 }
 ```
 
-[FlySupportFragment](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportFragment.kt)
+#### 2、[FlySupportFragment](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportFragment.kt)
 
 ```kotlin
 abstract class FlySupportFragment : Fragment(), IFlySupportFragment {
@@ -473,6 +473,8 @@ private val viewModel by viewModels<ExampleViewModel>()
 // 前提：必须继承 FlySupportApplication 并在清单进行注册；或者自行在 Application 中实现 IAppViewModel 接口
 val sharedViewModel by appViewModel<SharedViewModel>()
 ```
+
+### 2.1.5 FlySupportDialogFragment 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/fly-core/src/main/java/com/tiamosu/fly/FlySupportDialogFragment.kt)
 
 ## 2.2 jfly-navigation 模块
 
