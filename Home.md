@@ -538,7 +538,7 @@ override fun onBackPressedSupport(): Boolean {
 }
 ```
 
-### 2.1.4 ViewModel 使用，[详情查看](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/fragment/ViewModelFragment.kt)
+### 2.1.4 ViewModel 使用
 
 #### 1、ViewModel 局部通信
 
@@ -546,7 +546,7 @@ override fun onBackPressedSupport(): Boolean {
 private val viewModel by viewModels<ExampleViewModel>()
 ```
 
-#### 2、SharedViewModel 全局通信
+#### 2、[SharedViewModel](https://github.com/tiamosu/Jetpack-Fly/blob/master/app/src/main/java/com/tiamosu/fly/demo/ui/fragment/SharedFragment.kt) 全局通信
 
 ```kotlin
 // 前提：必须继承 FlySupportApplication 并在清单进行注册；或者自行在 Application 中实现 IAppViewModel 接口
